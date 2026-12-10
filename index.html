@@ -34,7 +34,7 @@
 /* ─── RESET ──────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font-b);font-size:17px;color:var(--text);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-b);font-size:17px;color:var(--text);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{text-decoration:none;color:inherit}
 
@@ -368,6 +368,48 @@ nav a:hover{color:var(--primary)}
 .footer-disclaimer{max-width:760px;margin:0 auto;font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.7}
 .footer-disclaimer + .footer-disclaimer{margin-top:12px}
 .footer-copy{margin-top:24px;font-size:.78rem;color:rgba(255,255,255,.32)}
+
+/* ─── MOBILE REFINEMENTS ──────────────────────────────── */
+@media(max-width:768px){
+  body{font-size:16px}
+  .container{padding:0 18px}
+  #benefits,#pricing,#pricing2,#video-testimonials,#testimonials,#faq{padding:56px 0}
+  #ingredients{padding:60px 0}
+  #trust{padding:40px 0}
+  #guarantee{padding:70px 0 64px}
+  .section-sub{margin-bottom:32px}
+  .section-title{font-size:clamp(1.5rem,6vw,2rem)}
+  .header-inner{padding:12px 18px}
+  .logo{font-size:1.3rem}
+  .nav-cta{padding:8px 16px;font-size:.78rem}
+  .hero-title{font-size:clamp(1.9rem,7vw,2.5rem)}
+  .hero-sub{font-size:1rem}
+  .hero-bullets li{font-size:.92rem}
+  .benefits-grid{grid-template-columns:1fr;gap:16px}
+  .benefit-card{padding:24px 20px}
+  .ingredients-content h2{font-size:clamp(40px,11vw,58px)}
+  .guarantee-inner{gap:24px}
+  .marquee-item{padding:0 24px;font-size:.76rem}
+}
+@media(max-width:480px){
+  #hero{padding:30px 0 34px}
+  .hero-img-wrap img{max-width:240px}
+  .hero-badge{font-size:.74rem}
+  .btn-hero{width:100%;padding:16px 22px;font-size:.96rem}
+  .p-num{font-size:62px}
+  .card-img{height:140px}
+  .price-card.best .card-img{height:160px}
+  .card-body{padding:24px 18px}
+  .trust-badges{gap:14px}
+  .trust-badges img{width:58px;height:58px}
+  .shipping-text h3{font-size:clamp(22px,7vw,28px)}
+  .shipping-icon{width:112px}
+  .video-grid{max-width:240px}
+  .faq-q{padding:16px 18px;font-size:.92rem}
+  .faq-item.open .faq-a{padding:0 18px 18px}
+  .footer-links{gap:12px 16px}
+  .guarantee-text p{font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -619,7 +661,7 @@ nav a:hover{color:var(--primary)}
 <!-- ══════════════════════════════════════
      VIDEO TESTIMONIALS
      Vídeos reais em /videos/video-1.mp4, /videos/video-2.mp4 e /videos/video-3.mp4
-     (autoplay, em loop, mudos por padrão, com botão de mutar/desmutar)
+     (rodam em loop ao entrar na tela, mudos por padrão, com botão de mutar/desmutar)
 ══════════════════════════════════════ -->
 <section id="video-testimonials">
   <div class="container">
@@ -630,7 +672,7 @@ nav a:hover{color:var(--primary)}
 
       <div class="video-card sr">
         <div class="video-frame">
-          <video class="testimonial-video" src="videos/video-1.mp4" playsinline="" loop="" muted="" autoplay=""></video>
+          <video class="testimonial-video" src="videos/video-1.mp4" playsinline="" loop="" muted="" preload="metadata"></video>
           <button class="video-play is-playing" aria-label="Play video" onclick="toggleVideoPlay(this)">
             <svg class="icon-play" viewBox="0 0 24 24" style="display:none"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
@@ -648,7 +690,7 @@ nav a:hover{color:var(--primary)}
 
       <div class="video-card sr">
         <div class="video-frame">
-          <video class="testimonial-video" src="videos/video-2.mp4" playsinline="" loop="" muted="" autoplay=""></video>
+          <video class="testimonial-video" src="videos/video-2.mp4" playsinline="" loop="" muted="" preload="metadata"></video>
           <button class="video-play is-playing" aria-label="Play video" onclick="toggleVideoPlay(this)">
             <svg class="icon-play" viewBox="0 0 24 24" style="display:none"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
@@ -666,7 +708,7 @@ nav a:hover{color:var(--primary)}
 
       <div class="video-card sr">
         <div class="video-frame">
-          <video class="testimonial-video" src="videos/video-3.mp4" playsinline="" loop="" muted="" autoplay=""></video>
+          <video class="testimonial-video" src="videos/video-3.mp4" playsinline="" loop="" muted="" preload="metadata"></video>
           <button class="video-play is-playing" aria-label="Play video" onclick="toggleVideoPlay(this)">
             <svg class="icon-play" viewBox="0 0 24 24" style="display:none"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
             <svg class="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
@@ -1087,17 +1129,32 @@ function toggleVideoPlay(btn){
   const frame = btn.closest('.video-frame');
   const video = frame.querySelector('.testimonial-video');
   if(video.paused){
+    video.dataset.userPaused='0';
     video.play();
     btn.classList.add('is-playing');
     btn.querySelector('.icon-play').style.display='none';
     btn.querySelector('.icon-pause').style.display='';
   } else {
+    video.dataset.userPaused='1';
     video.pause();
     btn.classList.remove('is-playing');
     btn.querySelector('.icon-play').style.display='';
     btn.querySelector('.icon-pause').style.display='none';
   }
 }
+
+/* Pause off-screen testimonial videos (saves CPU, battery & data on mobile) */
+const videoObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    const v = e.target;
+    if(e.isIntersecting){
+      if(v.dataset.userPaused!=='1') v.play().catch(()=>{});
+    } else {
+      v.pause();
+    }
+  });
+},{threshold:.4});
+document.querySelectorAll('.testimonial-video').forEach(v=>videoObs.observe(v));
 
 document.querySelectorAll('.testimonial-video').forEach(video=>{
   video.addEventListener('click', ()=>{
